@@ -7,8 +7,8 @@ from obspy import read_events
 if os.path.exists('evt_info.txt'):
     os.remove('evt_info.txt')
 client = Client("IRIS")
-starttime = UTCDateTime("2011-11-15")
-endtime = UTCDateTime("2011-11-15")
+starttime = UTCDateTime("2009-10-07")
+endtime = UTCDateTime("2009-10-07")
 min_mag=5.5
 min_depth=50
 catalog=client.get_events(starttime=starttime, endtime=endtime,minmagnitude=min_mag,mindepth=min_depth)

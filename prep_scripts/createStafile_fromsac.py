@@ -27,11 +27,13 @@ for sacfile in st:
     time_end=sacfile.stats.sac.e
     inventory=client.get_stations(network=netwrk,station=stanm,level='station')
     station=inventory[0][0]
-    start=UTCDateTime(station.start_date).strftime("%Y-%m-%dT%H:%M:%S")
+    start=UTCDateTime(station.start_date).strftime("%Y-%m-%dT%H:%M")
     end=station.end_date
     if end is not None:
-        end=UTCDateTime(station.end_date).strftime("%Y-%m-%dT%H:%M:%S")
-    location=00
+        end=UTCDateTime(station.end_date).strftime("%Y-%m-%dT%H:%M")
+    location=sacfile.stats.location
+    if len(location)==0:
+        location=0.0 
     file=open("sta_info.txt",'a+')
     text=(f'{netwrk[:2]} {stanm} {location} {stala} {stalo} {stael} {stadp} {start} {end}\n')
     file.writelines(text)

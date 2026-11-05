@@ -57,29 +57,32 @@ def check_grabsacfile(station,evt_name):
     print(wd)
     name=f'/usc/data/ADEPT/{evt_name}/{evt_name}.{station.name}.{station.netwrk}*{channel}.D.sac'
     files=glob.glob(name)
-    for file in files:
-        shutil.copy2(file,'.')
-    stream=obspy.read(f'*.{station.name}.{station.netwrk}*{channel}.D.sac',debug_headers=True)
-    for st in stream:
-        start=st.stats.starttime
-        newtrace=st.trim(start+1600,start+2400)
-        needsDelete=False
-        if newtrace.stats.npts ==0:
-            print(f'{station.name}.{station.netwrk} is empty')
-            needsDelete=True
-            break
-        max=newtrace.max()
-        if min == 0 or min == "nan" or max == 0 or max == "nan":
-            print(f'{station.name} needs to be deleted')
-            needsDelete=True
-            break
-        if needsDelete == False:
-            with open(f'{wd}/new_sta_list','a') as file1:
-                    text=(f'{station.netwrk} {station.name} {0.0} {station.loc.lat} {station.loc.lon} {0.0} {0.0} {station.start} {sta.stop}\n')
-                    os.system(f"cp /usc/data/ADEPT/{evt_name}/{evt_name}.{station.name}.{station.netwrk}*R.D.sac {wd}")
-                    file1.writelines(text)
-        else:
-            subprocess.run(['rm', '-rf', f'*.{station.name}.{station.netwrk}*{channel}.D.sac'])
+    try:
+        for file in files:
+            shutil.copy2(file,'.')
+        stream=obspy.read(f'*.{station.name}.{station.netwrk}*{channel}.D.sac',debug_headers=True)
+        for st in stream:
+            start=st.stats.starttime
+            newtrace=st.trim(start+1600,start+2400)
+            needsDelete=False
+            if newtrace.stats.npts ==0:
+                print(f'{station.name}.{station.netwrk} is empty')
+                needsDelete=True
+                break
+            max=newtrace.max()
+            if min == 0 or min == "nan" or max == 0 or max == "nan":
+                print(f'{station.name} needs to be deleted')
+                needsDelete=True
+                break
+            if needsDelete == False:
+                with open(f'{wd}/new_sta_list','a') as file1:
+                        text=(f'{station.netwrk} {station.name} {0.0} {station.loc.lat} {station.loc.lon} {0.0} {0.0} {station.start} {sta.stop}\n')
+                        os.system(f"cp /usc/data/ADEPT/{evt_name}/{evt_name}.{station.name}.{station.netwrk}*R.D.sac {wd}")
+                        file1.writelines(text)
+            else:
+                subprocess.run(['rm', '-rf', f'*.{station.name}.{station.netwrk}*{channel}.D.sac'])
+    except:
+        print(f'having trouble reading in this file {name}')
 
     # try:
     #     os.chdir(wd_adept)
