@@ -30,8 +30,8 @@ def calc_good_arrays(phase_list,
     for phase in phase_list:
         # Distance range of phase, from TauP
         #dist = phase_dist_range(phase,sourcedepth=0,model='prem')
-        #dist = (60, 185)
-        dist=()
+        #dist = (20,180)
+        dist=(20,180)
         print(dist)
         if dist is None:
             print(f"Cannot determine phase distance range for {phase}")
@@ -78,7 +78,7 @@ def run_calc(args):
         print(f"WARNING: array radius, {args.arrayradius} less than gridpoint spacing, {radius_point_deg}")
     grid_array=create_gridpoint(args.grid)
     if args.verbose: print("grid created")
-    if args.region:
+    if args.region is not None:
         region_grid = []
         west = args.region[0]
         east = args.region[1]
