@@ -38,7 +38,9 @@ def cart_latlon(x, y, z):
     latitude = math.atan(z / xy_hypot)
     latitude=latitude*180/pi
     longitude=longitude*180/pi
-    return latitude,longitude 
+    radius= math.sqrt(x**2+y**2+z**2)
+    depth=A-radius
+    return latitude,longitude
 
 def latlon_cartesian(lat,lon,depth=0):
     R=6378
