@@ -16,6 +16,7 @@ from .spamsummary import summary
 from .spam_plot import plot
 from .vespa_prepare import prepare_vespa
 from .arrConfig import Center,calcArthCenter,calcGeomedian
+from .spamcalc import run_calc
 
 __all__=[
     "find_neighbors",
@@ -50,5 +51,6 @@ __all__=[
     "Center",
     "calcBasestation",
     "calcGeomedian",
-    "custom_json"
+    "custom_json",
+    "run_calc"
 ]
