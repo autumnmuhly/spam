@@ -11,7 +11,6 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import datetime
 import sys
-import jsonpickle
 from types import SimpleNamespace
 import spam
 import matplotlib
