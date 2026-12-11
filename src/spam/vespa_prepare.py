@@ -13,7 +13,6 @@ def parseArgs():
 
 def prepare_vespa():
     print('we are starting to prepvespa')
-    # args = parseArgs()
     infilename = "spam.json"
     with open(infilename, "r") as inf:
         mydata=json.load(inf)

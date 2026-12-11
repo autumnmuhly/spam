@@ -32,7 +32,6 @@ def check_grabsacfile(station,evt_name,channel):
     """
     wd=os.getcwd()
     name=f'/usc/data/ADEPT/{evt_name}/{evt_name}.{station.name}.{station.netwrk}.{station.locCode}.BH{channel}.D.sac'
-    print(name)
     if not os.path.exists(name):
         return False
     shutil.copy2(name,wd)
@@ -46,16 +45,14 @@ def check_grabsacfile(station,evt_name,channel):
         return False
     return True
 
-
-args = parseArgs()
-channel=args.channel
-eq_name = args.eventname
-all_stations=readStaFile('station_list_total')
-with open('station_list_total','w') as inf:
-    for sta in all_stations:
-        if check_grabsacfile(sta,eq_name,channel):
-            text=(f'{sta.netwrk} {sta.name} {sta.locCode} {sta.loc.lat} {sta.loc.lon} {0.0} {0.0} {sta.start} {sta.stop}\n')
-            inf.writelines(text)
+def run_grabsac(channel, evt):
+    all_stations=readStaFile('station_list_total')
+    with open('station_list_total','w') as inf:
+        for sta in all_stations:
+            if check_grabsacfile(sta,evt,channel):
+                text=(f'{sta.netwrk} {sta.name} {sta.locCode} {sta.loc.lat} {sta.loc.lon} {0.0} {0.0} {sta.start} {sta.stop}\n')
+                inf.writelines(text)
+    return
 
 
 
