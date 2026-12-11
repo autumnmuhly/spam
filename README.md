@@ -44,6 +44,8 @@ If you don't have an event list an example for creating one is given in prep_scr
 -----------------------
 ## Some Notes 
 
+Distance Range:
+we use Taup to calculate the distance range for the phase. however taup gives the entire distance range including major arc ex. SKKS distance range from taup is 62.92 to 276.88 but is best observed from 85 170. you can manually change the distance range in the spam/src/spam/spamcalc.py line 32-34. Comment out dist = phase_dist_range(phase,sourcedepth=0,model='prem') and set dist. an example has also been provided for you.
 
 grid spacing:
 we use the fibanocci lattice for evenly (as much as possible) spaced grid points. for a chart on number of points and grid spacing please refer to the resources folder. would also like to add a photo of this information here but i dont know how to do that yet so please just look at the grid spacing folder
