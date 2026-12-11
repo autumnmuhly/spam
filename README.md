@@ -7,7 +7,7 @@ SPAM creates heat maps for where on earth is the best place to go 'hunting' for 
 cd spam
 python -m venv .venv
 source .venv/bin/activate
-python pip install -e .
+python -m pip install -e .
 ```
 
 
