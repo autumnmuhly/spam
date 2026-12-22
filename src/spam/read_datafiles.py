@@ -1,5 +1,6 @@
 import json
 from datetime import datetime
+from obspy.core.utcdatetime import UTCDateTime
 
 from .gridpoint import Station, Location, EQ
 
@@ -36,7 +37,7 @@ def read_earthquakes_adept(filepath):
     eventid datetime name mag magtype lat lon depth np1_strike np1_dip np1_rake
     """
     eq_list = []
-    if filepath.startswith(("All", "ENAM")):
+    if filepath.startswith(("All", "ENAM","evt_info.txt")):
         with open(filepath, "r") as infile:
             headerline = infile.readline() # ignore this one
             for line in infile:

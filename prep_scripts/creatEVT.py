@@ -6,13 +6,12 @@ import os
 from obspy import read_events
 if os.path.exists('evt_info.txt'):
     os.remove('evt_info.txt')
-client = Client("IRIS")
-starttime = UTCDateTime("2009-10-07")
-endtime = UTCDateTime("2009-10-07")
+client = Client("ISC")
+starttime = UTCDateTime("2025-12-01")
+endtime = UTCDateTime("2025-12-31")
 min_mag=5.5
 min_depth=50
 catalog=client.get_events(starttime=starttime, endtime=endtime,minmagnitude=min_mag,mindepth=min_depth)
-print(catalog)
 
 for evt in catalog:
     event=evt.origins[0]
@@ -22,6 +21,7 @@ for evt in catalog:
     time=UTCDateTime(event.time).strftime("%Y-%m-%dT%H:%M:%S")
     name=UTCDateTime(event.time).strftime("%Y%m%dT%H%M%S")
     depth=event.depth
+    depth=(depth/1000)
     np1_strike=0
     np1_dip=0
     np1_rake=0
@@ -29,14 +29,8 @@ for evt in catalog:
     magnitudes=evt.magnitudes[0]
     mag=magnitudes.mag
     magtype=magnitudes.magnitude_type
-    print(evtid, time, mag, magtype, lat, lon, depth, np1_strike, np1_dip, np1_rake)
+    #print(evtid, time, mag, magtype, lat, lon, depth, np1_strike, np1_dip, np1_rake)
     file=open("evt_info.txt",'a+')
     text=(f'{evtid} {time} {name} {mag} {magtype} {lat} {lon} {depth} {np1_strike} {np1_dip} {np1_rake}\n')
     file.writelines(text)
     file.close()
-#eventid datetime name mag magtype lat lon depth np1_strike np1_dip np1_rake
-#file=open("evt_info.txt",'a+')
-#text=(f'{0} {starttime} {'name'} {stala} {stalo} {stael} {stadp} {start} {end}\n')
-#eventid datetime name mag magtype lat lon depth np1_strike np1_dip np1_rake
-#file.writelines(text)
-#file.close()

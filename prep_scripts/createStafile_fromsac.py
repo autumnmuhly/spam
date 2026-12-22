@@ -11,7 +11,7 @@ st = obspy.read('*.sac', debug_headers=True)
 try:
     client=Client('HL')
 except:
-    client=RoutingClient("iris-federator")
+    client=RoutingClient("earthscope-federator")
 file=open("sta_info.txt",'a+')
 text=('network staname loc lat lon elv dp start end\n')
 file.writelines(text)
@@ -33,7 +33,7 @@ for sacfile in st:
         end=UTCDateTime(station.end_date).strftime("%Y-%m-%dT%H:%M")
     location=sacfile.stats.location
     if len(location)==0:
-        location=0.0 
+        location=00 
     file=open("sta_info.txt",'a+')
     text=(f'{netwrk[:2]} {stanm} {location} {stala} {stalo} {stael} {stadp} {start} {end}\n')
     file.writelines(text)
